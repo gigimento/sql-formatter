@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>SQL Formatter</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <span class="logo">🗲</span>
+      <h1>SQL Formatter</h1>
+    </div>
+    <div class="controls-row">
+      <select id="dialect"></select>
+      <select id="indent">
+        <option value="2">2 spaces</option>
+        <option value="4" selected>4 spaces</option>
+        <option value="tab">Tab</option>
+      </select>
+      <label class="checkbox">
+        <input type="checkbox" id="uppercase" checked />
+        Uppercase keywords
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <div class="pane">
+      <div class="pane-label">Input</div>
+      <textarea id="input" placeholder="Paste your SQL here..."></textarea>
+    </div>
+
+    <div class="actions">
+      <button id="formatBtn" class="primary">Format ▼</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+
+    <div class="pane">
+      <div class="pane-label">
+        Output
+        <button id="copyBtn" class="copy-btn" title="Copy to clipboard">Copy</button>
+      </div>
+      <textarea id="output" readonly placeholder="Formatted SQL will appear here..."></textarea>
+    </div>
+    <div id="errorBox" class="error-box" hidden></div>
+  </main>
+
+  <footer>
+    Formats entirely in your browser — nothing is sent anywhere.
+    <br/>Tip: select SQL text on any page, right-click → "Format SQL".
+  </footer>
+
+  <script src="lib/sql-formatter.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
